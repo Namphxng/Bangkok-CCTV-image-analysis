@@ -1,0 +1,439 @@
+{
+ "ซอยราชปรารภ 3": [
+  {
+   "place_id": 254334740,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 453869062,
+   "lat": "13.7538849",
+   "lon": "100.5410943",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.053409958800640846,
+   "addresstype": "residential",
+   "name": "ซอยราชปรารภ 3",
+   "display_name": "ซอยราชปรารภ 3, แขวงถนนพญาไท, เขตราชเทวี, กรุงเทพมหานคร, 10400, ประเทศไทย",
+   "boundingbox": [
+    "13.7537225",
+    "13.7540516",
+    "100.5403183",
+    "100.5418712"
+   ]
+  }
+ ],
+ "ซอยอ่อนนุช 33": [
+  {
+   "place_id": 257587949,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 156870483,
+   "lat": "13.7113137",
+   "lon": "100.6282791",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.053409958800640846,
+   "addresstype": "residential",
+   "name": "ซอยอ่อนนุช 33",
+   "display_name": "ซอยอ่อนนุช 33, แขวงอ่อนนุช, เขตสวนหลวง, กรุงเทพมหานคร, 10250, ประเทศไทย",
+   "boundingbox": [
+    "13.7101722",
+    "13.7131075",
+    "100.6271069",
+    "100.6294513"
+   ]
+  }
+ ],
+ "ซอยเพชรบุรี 38": [
+  {
+   "place_id": 254652633,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 252747004,
+   "lat": "13.7480384",
+   "lon": "100.5661806",
+   "category": "highway",
+   "type": "path",
+   "place_rank": 27,
+   "importance": 0.04007662546730754,
+   "addresstype": "road",
+   "name": "ซอยเพชรบุรี 38",
+   "display_name": "ซอยเพชรบุรี 38, แขวงบางกะปิ, เขตห้วยขวาง, กรุงเทพมหานคร, 10310, ประเทศไทย",
+   "boundingbox": [
+    "13.7475442",
+    "13.7485609",
+    "100.5660398",
+    "100.5662430"
+   ]
+  }
+ ],
+ "ถนนตะนาว": [
+  {
+   "place_id": 257811725,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 123950254,
+   "lat": "13.7535088",
+   "lon": "100.4984552",
+   "category": "highway",
+   "type": "tertiary",
+   "place_rank": 26,
+   "importance": 0.053409958800640846,
+   "addresstype": "tertiary",
+   "name": "ถนนตะนาว",
+   "display_name": "ถนนตะนาว, แพร่งภูธร, แขวงศาลเจ้าพ่อเสือ, เขตพระนคร, กรุงเทพมหานคร, 10200, ประเทศไทย",
+   "boundingbox": [
+    "13.7514719",
+    "13.7555453",
+    "100.4981880",
+    "100.4987265"
+   ]
+  }
+ ],
+ "ถนนพระอาทิตย์": [
+  {
+   "place_id": 257191461,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 24790107,
+   "lat": "13.7599785",
+   "lon": "100.4911221",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.053409958800640846,
+   "addresstype": "residential",
+   "name": "ถนนพระอาทิตย์",
+   "display_name": "ถนนพระอาทิตย์, ท่าพระจันทร์, แขวงพระบรมมหาราชวัง, เขตพระนคร, กรุงเทพมหานคร, 10200, ประเทศไทย",
+   "boundingbox": [
+    "13.7594513",
+    "13.7604912",
+    "100.4906559",
+    "100.4916021"
+   ]
+  }
+ ],
+ "วัดดิสหงษาราม": [
+  {
+   "place_id": 257567597,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 333177939,
+   "lat": "13.7489956",
+   "lon": "100.5509885",
+   "category": "amenity",
+   "type": "place_of_worship",
+   "place_rank": 30,
+   "importance": 7.662546730750007e-05,
+   "addresstype": "amenity",
+   "name": "วัดดิสหงษาราม",
+   "display_name": "วัดดิสหงษาราม, ถนนเพชรบุรี, ชุมชนหลังวัดมักกะสัน, แขวงมักกะสัน, เขตราชเทวี, กรุงเทพมหานคร, 10400, ประเทศไทย",
+   "boundingbox": [
+    "13.7484052",
+    "13.7495719",
+    "100.5502443",
+    "100.5517238"
+   ]
+  }
+ ],
+ "สะพานพระพุทธยอดฟ้า": [
+  {
+   "place_id": 258662151,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 965036665,
+   "lat": "13.7392779",
+   "lon": "100.4975784",
+   "category": "man_made",
+   "type": "bridge",
+   "place_rank": 30,
+   "importance": 0.35352855872429106,
+   "addresstype": "man_made",
+   "name": "สะพานพระพุทธยอดฟ้า",
+   "display_name": "สะพานพระพุทธยอดฟ้า, แขวงวังบูรพาภิรมย์, เขตพระนคร, กรุงเทพมหานคร, 10200, ประเทศไทย",
+   "boundingbox": [
+    "13.7381365",
+    "13.7404381",
+    "100.4970622",
+    "100.4981036"
+   ]
+  }
+ ],
+ "แม็คโคร สาทร": [
+  {
+   "place_id": 257402373,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 40057084,
+   "lat": "13.7096132",
+   "lon": "100.5348066",
+   "category": "shop",
+   "type": "wholesale",
+   "place_rank": 30,
+   "importance": 7.662546730750007e-05,
+   "addresstype": "shop",
+   "name": "แม็คโคร",
+   "display_name": "แม็คโคร, ซอยจันทน์ 2, ทนุรัตน์, แขวงทุ่งวัดดอน, เขตสาทร, กรุงเทพมหานคร, 10120, ประเทศไทย",
+   "boundingbox": [
+    "13.7089195",
+    "13.7103668",
+    "100.5338980",
+    "100.5356531"
+   ]
+  }
+ ],
+ "แยกบางลำพู": [
+  {
+   "place_id": 258634781,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1015022385,
+   "lat": "13.7621819",
+   "lon": "100.4982598",
+   "category": "junction",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 7.662546730750007e-05,
+   "addresstype": "junction",
+   "name": "แยกบางลำพู",
+   "display_name": "แยกบางลำพู, ถนนพระสุเมรุ, บางลำพู, แขวงชนะสงคราม, เขตพระนคร, กรุงเทพมหานคร, 10200, ประเทศไทย",
+   "boundingbox": [
+    "13.7620102",
+    "13.7623581",
+    "100.4980820",
+    "100.4984345"
+   ]
+  }
+ ],
+ "แยกมิตรสัมพันธ์": [
+  {
+   "place_id": 258535318,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 61713461,
+   "lat": "13.7499708",
+   "lon": "100.5544539",
+   "category": "junction",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 7.662546730750007e-05,
+   "addresstype": "junction",
+   "name": "แยกมิตรสัมพันธ์",
+   "display_name": "แยกมิตรสัมพันธ์, ถนนนิคมมักกะสัน, ชุมชนโรงเจมักกะสัน, แขวงมักกะสัน, เขตราชเทวี, กรุงเทพมหานคร, 10400, ประเทศไทย",
+   "boundingbox": [
+    "13.7499208",
+    "13.7500208",
+    "100.5544039",
+    "100.5545039"
+   ]
+  }
+ ],
+ "แยกสามเสน": [
+  {
+   "place_id": 257733600,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 268267467,
+   "lat": "13.7761727",
+   "lon": "100.5283651",
+   "category": "junction",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 7.662546730750007e-05,
+   "addresstype": "junction",
+   "name": "แยกสามเสน",
+   "display_name": "แยกสามเสน, ถนนนครไชยศรี, แขวงถนนนครไชยศรี, เขตดุสิต, กรุงเทพมหานคร, 10300, ประเทศไทย",
+   "boundingbox": [
+    "13.7761227",
+    "13.7762227",
+    "100.5283151",
+    "100.5284151"
+   ]
+  }
+ ],
+ "แยกหลังสวน": [
+  {
+   "place_id": 258340993,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1015022430,
+   "lat": "13.7342399",
+   "lon": "100.5421863",
+   "category": "junction",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 7.662546730750007e-05,
+   "addresstype": "junction",
+   "name": "แยกหลังสวน",
+   "display_name": "แยกหลังสวน, ถนนสารสิน, สารสิน, แขวงลุมพินี, เขตปทุมวัน, กรุงเทพมหานคร, 10330, ประเทศไทย",
+   "boundingbox": [
+    "13.7341257",
+    "13.7344388",
+    "100.5419818",
+    "100.5423852"
+   ]
+  }
+ ],
+ "แยกอังรีดูนังต์": [
+  {
+   "place_id": 258317713,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 693500467,
+   "lat": "13.7307751",
+   "lon": "100.5336930",
+   "category": "junction",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 7.662546730750007e-05,
+   "addresstype": "junction",
+   "name": "แยกอังรีดูนังต์",
+   "display_name": "แยกอังรีดูนังต์, ถนนอังรีดูนังต์, แขวงปทุมวัน, เขตปทุมวัน, กรุงเทพมหานคร, 10330, ประเทศไทย",
+   "boundingbox": [
+    "13.7304849",
+    "13.7310539",
+    "100.5333552",
+    "100.5340217"
+   ]
+  }
+ ],
+ "แยกเทเวศร์": [
+  {
+   "place_id": 257332965,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1015022394,
+   "lat": "13.7695994",
+   "lon": "100.5037007",
+   "category": "junction",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 7.662546730750007e-05,
+   "addresstype": "junction",
+   "name": "แยกเทเวศร์",
+   "display_name": "แยกเทเวศร์, ถนนกรุงเกษม, แขวงบางขุนพรหม, เขตพระนคร, กรุงเทพมหานคร, 10200, ประเทศไทย",
+   "boundingbox": [
+    "13.7694376",
+    "13.7697557",
+    "100.5035456",
+    "100.5038687"
+   ]
+  }
+ ],
+ "แยกแม้นศรี": [
+  {
+   "place_id": 258402155,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 20595373,
+   "lat": "13.7518986",
+   "lon": "100.5087348",
+   "category": "junction",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 0.09078915819201436,
+   "addresstype": "junction",
+   "name": "แยกแม้นศรี",
+   "display_name": "แยกแม้นศรี, ถนนวรจักร, สวนมะลิ, แขวงวัดเทพศิรินทร์, เขตป้อมปราบศัตรูพ่าย, กรุงเทพมหานคร, 10100, ประเทศไทย",
+   "boundingbox": [
+    "13.7517383",
+    "13.7520647",
+    "100.5085408",
+    "100.5089507"
+   ]
+  }
+ ],
+ "โรงพยาบาลกลาง": [
+  {
+   "place_id": 257109480,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 164008838,
+   "lat": "13.7465120",
+   "lon": "100.5091637",
+   "category": "amenity",
+   "type": "hospital",
+   "place_rank": 30,
+   "importance": 0.17283327415591612,
+   "addresstype": "amenity",
+   "name": "โรงพยาบาลกลาง",
+   "display_name": "โรงพยาบาลกลาง, ถนนเสือป่า, แขวงป้อมปราบ, เขตป้อมปราบศัตรูพ่าย, กรุงเทพมหานคร, 10100, ประเทศไทย",
+   "boundingbox": [
+    "13.7455756",
+    "13.7473096",
+    "100.5081554",
+    "100.5101998"
+   ]
+  }
+ ],
+ "โรงพยาบาลพญาไท 2": [
+  {
+   "place_id": 258245901,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 124851954,
+   "lat": "13.7703151",
+   "lon": "100.5403716",
+   "category": "amenity",
+   "type": "hospital",
+   "place_rank": 30,
+   "importance": 0.04539457909600718,
+   "addresstype": "amenity",
+   "name": "โรงพยาบาลพญาไท 2",
+   "display_name": "โรงพยาบาลพญาไท 2, ถนนพหลโยธิน, ชุมชนวัดมะกอกกลางสวน, แขวงพญาไท, เขตพญาไท, กรุงเทพมหานคร, 10400, ประเทศไทย",
+   "boundingbox": [
+    "13.7696063",
+    "13.7709245",
+    "100.5396975",
+    "100.5411727"
+   ]
+  }
+ ],
+ "โรงเรียนสามเสนวิทยาลัย": [
+  {
+   "place_id": 255683263,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 300621950,
+   "lat": "13.7846066",
+   "lon": "100.5335467",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 7.662546730750007e-05,
+   "addresstype": "amenity",
+   "name": "โรงเรียนสามเสนวิทยาลัย",
+   "display_name": "โรงเรียนสามเสนวิทยาลัย, ทางพิเศษศรีรัช, แขวงพญาไท, เขตพญาไท, กรุงเทพมหานคร, 10400, ประเทศไทย",
+   "boundingbox": [
+    "13.7837284",
+    "13.7854685",
+    "100.5321456",
+    "100.5347334"
+   ]
+  }
+ ],
+ "โรงเรียนสายปัญญา": [
+  {
+   "place_id": 257802796,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1182436550,
+   "lat": "13.7429477",
+   "lon": "100.5157792",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 7.662546730750007e-05,
+   "addresstype": "highway",
+   "name": "โรงเรียนสายปัญญา",
+   "display_name": "โรงเรียนสายปัญญา, ทางเดินริมคลองผดุงกรุงเกษม, แขวงป้อมปราบ, เขตป้อมปราบศัตรูพ่าย, กรุงเทพมหานคร, 10100, ประเทศไทย",
+   "boundingbox": [
+    "13.7428819",
+    "13.7430135",
+    "100.5157518",
+    "100.5158065"
+   ]
+  }
+ ]
+}

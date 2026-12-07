@@ -1,0 +1,10 @@
+# Dashboard theme (streamlit run dashboard/app.py, from the project folder)
+[theme]
+base = "light"
+primaryColor = "#eb6834"
+backgroundColor = "#f3f4f7"
+secondaryBackgroundColor = "#eceef2"
+textColor = "#1f2430"
+borderColor = "#e2e5ea"
+showWidgetBorder = true
+baseRadius = "0.75rem"

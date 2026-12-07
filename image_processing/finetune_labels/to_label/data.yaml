@@ -1,0 +1,8 @@
+names:
+- car
+- motorcycle
+- bus
+- truck
+nc: 4
+train: images
+val: images

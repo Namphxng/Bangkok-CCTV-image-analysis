@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle hand count</title>
+<!-- Open this file in Chrome (double-click). It reads to_label.js next to it and the images by relative path.
+     Counts autosave in this browser; press "Download CSV" when done and send the file to the team. -->
+<style>
+  :root { --bg: #15171c; --panel: #1f222a; --line: #343844; --text: #e8e8ea; --muted: #9a9ca5;
+          --accent: #eb6834; --ok: #3fb27f; --warn: #e0a326; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+           padding: 8px 14px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  input, select { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line);
+                  border-radius: 8px; padding: 8px 10px; }
+  kbd { background: #2a2e38; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;
+        padding: 0 6px; font: 12px ui-monospace, monospace; }
+  .muted { color: var(--muted); }
+  [hidden] { display: none !important; }
+
+  #setup { max-width: 560px; margin: 10vh auto; padding: 0 16px; }
+  #setup h1 { font-size: 26px; margin: 0 0 6px; }
+  #setup .row { display: flex; gap: 10px; margin: 18px 0; flex-wrap: wrap; align-items: center; }
+  #setup label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+
+  #app { display: grid; grid-template-columns: 1fr 300px; height: 100vh; }
+  #stagewrap { display: flex; flex-direction: column; min-width: 0; padding: 14px 18px; }
+  #top { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+  #progress { flex: 1; height: 6px; background: var(--panel); border-radius: 3px; overflow: hidden; }
+  #bar { height: 100%; width: 0; background: var(--ok); transition: width .2s; }
+  #stage { position: relative; align-self: center; cursor: crosshair; user-select: none; line-height: 0;
+           width: min(100%, calc((100vh - 110px) * var(--ratio, 1.22))); }   /* fill the space, keep the ratio */
+  #img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  #img.bright { filter: brightness(1.5) contrast(1.1); }
+  .dot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
+         background: rgba(235,104,52,.85); border: 2px solid #fff; color: #fff; font: 600 11px/18px system-ui;
+         text-align: center; cursor: pointer; }
+  .dot:hover { background: #b33; }
+  #flagged { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.55);
+             color: var(--warn); font: 600 22px system-ui; pointer-events: none; }
+  #missing { padding: 40px; line-height: 1.5; color: var(--warn); }
+
+  aside { background: var(--panel); border-left: 1px solid var(--line); padding: 18px; overflow-y: auto;
+          display: flex; flex-direction: column; gap: 16px; }
+  #count { font-size: 64px; font-weight: 700; line-height: 1; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .card ul { margin: 0; padding-left: 18px; }
+  .keys div { display: flex; justify-content: space-between; gap: 8px; margin: 3px 0; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #saved { font-size: 13px; }
+  #done { max-width: 560px; margin: 14vh auto; text-align: center; padding: 0 16px; }
+
+  @media (max-width: 900px) {
+    #app { grid-template-columns: 1fr; height: auto; }
+    aside { border-left: 0; border-top: 1px solid var(--line); }
+    #stage { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<section id="setup">
+  <h1>Vehicle hand count</h1>
+  <p class="muted">You'll see one CCTV image at a time. Click every vehicle once. There are no detector boxes on purpose:
+    count what <em>you</em> see.</p>
+  <div class="row">
+    <div><label for="name">Your name</label><input id="name" autocomplete="off" placeholder="Your name"></div>
+    <div><label for="people">People sharing the work</label>
+      <select id="people"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></div>
+    <div><label for="me">I am person</label><select id="me"></select></div>
+  </div>
+  <div class="row">
+    <div><label for="csvstart">Fix an earlier count? Load its CSV (optional)</label>
+      <input type="file" id="csvstart" accept=".csv,text/csv"></div>
+  </div>
+  <button class="primary" id="start">Start counting</button>
+  <p class="muted" id="setupinfo"></p>
+</section>
+
+<section id="app" hidden>
+  <div id="stagewrap">
+    <div id="top">
+      <strong id="pos"></strong>
+      <label class="muted" style="font-size:13px">Go to #
+        <input id="jump" type="number" min="1" style="width:76px;padding:4px 8px" title="Image number, then Enter"></label>
+      <div id="progress"><div id="bar"></div></div>
+      <span class="muted" id="who"></span>
+    </div>
+    <div id="stage">
+      <img id="img" alt="CCTV image to count" draggable="false">
+      <div id="flagged" hidden>Marked unusable</div>
+    </div>
+    <div id="missing" hidden></div>
+  </div>
+  <aside>
+    <div>
+      <div class="muted">Vehicles counted</div>
+      <div id="count">0</div>
+      <div id="saved" class="muted"></div>
+    </div>
+    <div class="btns">
+      <button id="prev">← Back</button>
+      <button class="primary" id="next">Save &amp; next →</button>
+      <button id="undo">Undo</button>
+      <button id="bright">Brighten</button>
+      <button id="flag">Unusable</button>
+      <button id="download">Download CSV</button>
+      <button id="loadcsv" style="grid-column: span 2">Load earlier CSV…</button>
+      <input type="file" id="csvload" accept=".csv,text/csv" hidden>
+    </div>
+    <div class="card">
+      <h3>Counting rules</h3>
+      <ul>
+        <li>Count every vehicle more than half in view: car, motorcycle, bus, truck, tuk-tuk. <b>Parked ones too.</b></li>
+        <li>At night: two headlights = 1 car/truck; one headlight = 1 motorcycle.</li>
+        <li>Can't tell if it's a vehicle? Don't count it.</li>
+        <li>Count vehicles on <b>every road level</b>, flyovers included: the detector counts the whole image too.</li>
+        <li>Blank, frozen-grey or lens-blocked image: press <b>Unusable</b>.</li>
+      </ul>
+    </div>
+    <div class="card keys">
+      <h3>Keys</h3>
+      <div><span>Add a vehicle</span><span>click</span></div>
+      <div><span>Remove a dot</span><span>click the dot</span></div>
+      <div><span>Undo last dot</span><kbd>Z</kbd></div>
+      <div><span>Save &amp; next</span><span><kbd>Enter</kbd> <kbd>→</kbd></span></div>
+      <div><span>Previous image</span><kbd>←</kbd></div>
+      <div><span>Brighten (dark images)</span><kbd>B</kbd></div>
+      <div><span>Mark unusable</span><kbd>X</kbd></div>
+    </div>
+    <p class="muted" style="font-size:13px;margin:0">Progress saves in this browser automatically. Download the CSV when
+      you finish (or any time as a backup).</p>
+  </aside>
+</section>
+
+<section id="done" hidden>
+  <h1>All done 🎉</h1>
+  <p>You counted <b id="donecount"></b> images. Download your file and send it to the team.</p>
+  <p><button class="primary" id="download2">Download CSV</button> <button id="review">Review my counts</button></p>
+</section>
+
+<script src="to_label.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const store = {   // localStorage can be blocked (private window); counting still works, the CSV is the real output
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+
+let mine = [], idx = 0, labels = {}, points = [], flagged = false, shownAt = 0, key = '', who = '', dirty = false;
+const touch = () => { dirty = true; draw(); };
+const saveIfDirty = () => { if (dirty) save(); };   // moving away from an untouched image must not record it as 0
+
+function myItems(person, people) {
+  const n = ITEMS.length, chunk = i => ITEMS.slice(Math.round(i * n / people), Math.round((i + 1) * n / people));
+  if (people === 1) return ITEMS.slice();
+  // own slice + the overlap images of the previous person's slice, so each overlap image is counted twice
+  return chunk(person).concat(chunk((person - 1 + people) % people).filter(it => it.overlap));
+}
+
+function fillPeople() {
+  const p = +$('people').value, last = store.get('handcount:last') || {};
+  $('me').innerHTML = Array.from({length: p}, (_, i) => `<option value="${i}">${i + 1} of ${p}</option>`).join('');
+  if (last.people === p) $('me').value = last.me;
+  $('setupinfo').textContent = `${ITEMS.length} images in total · about ${myItems(0, p).length} each · roughly ` +
+    `${Math.round(myItems(0, p).length * 25 / 60)} minutes each.`;
+}
+
+function parseCsv(text) {
+  const rows = []; let row = [], f = '', q = false;
+  text = text.replace(/^\ufeff/, '');
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.length > 1);
+}
+
+function importCsv(text) {
+  const [head, ...rows] = parseCsv(text), ids = new Set(mine.map(it => it.item));
+  let n = 0;
+  for (const r of rows) {
+    const o = Object.fromEntries(head.map((h, i) => [h, r[i] ?? '']));
+    if (!ids.has(+o.item)) continue;
+    labels[+o.item] = {
+      item: +o.item, rel_path: o.rel_path, labeller: who, count: o.count === '' ? '' : +o.count, flag: o.flag || '',
+      points: o.points ? o.points.split(';').map(pt => pt.split(':').map(Number)) : [],
+      seconds: +o.seconds || 0, saved_at: o.saved_at,
+    };
+    n++;
+  }
+  store.set(key, labels);
+  return n;
+}
+
+function readFile(input) {
+  return new Promise(res => {
+    const f = input.files && input.files[0];
+    if (!f) return res(null);
+    const r = new FileReader(); r.onload = () => res(r.result); r.readAsText(f, 'utf-8');
+  });
+}
+
+async function start() {
+  who = $('name').value.trim();
+  if (!who) { $('name').focus(); return; }
+  const people = +$('people').value, me = +$('me').value;
+  store.set('handcount:last', {name: who, people, me});
+  mine = myItems(me, people);
+  key = `handcount:${who}:${me + 1}of${people}`;
+  labels = store.get(key) || {};
+  const text = await readFile($('csvstart'));
+  if (text) $('saved').dataset.note = `Loaded ${importCsv(text)} earlier counts from the CSV.`;
+  $('who').textContent = `${who} · person ${me + 1} of ${people}`;
+  $('setup').hidden = true; $('app').hidden = false;
+  const first = mine.findIndex(it => !labels[it.item]);
+  show(first === -1 ? 0 : first);
+}
+
+function src(path) { return path.split('/').map(encodeURIComponent).join('/'); }
+
+function show(i) {
+  idx = Math.max(0, Math.min(i, mine.length - 1));
+  const it = mine[idx], saved = labels[it.item];
+  points = saved ? saved.points.map(p => p.slice()) : [];
+  flagged = saved ? saved.flag === 'unusable' : false;
+  shownAt = performance.now(); dirty = false;
+  $('missing').hidden = true; $('stage').hidden = false;
+  $('img').src = src(it.image);
+  $('pos').textContent = `Image #${it.item} · ${idx + 1} of ${mine.length}`;
+  $('saved').textContent = saved ? `Saved: ${saved.count} vehicle${saved.count === 1 ? '' : 's'}` +
+    (saved.flag ? ' (unusable)' : '') : 'Not counted yet';
+  if ($('saved').dataset.note) { $('saved').textContent += ' · ' + $('saved').dataset.note; delete $('saved').dataset.note; }
+  draw();
+}
+
+function draw() {
+  const stage = $('stage');
+  stage.querySelectorAll('.dot').forEach(d => d.remove());
+  points.forEach(([x, y], i) => {
+    const d = document.createElement('div');
+    d.className = 'dot'; d.textContent = i + 1;
+    d.style.left = (x * 100) + '%'; d.style.top = (y * 100) + '%';
+    d.title = 'Click to remove';
+    d.addEventListener('click', e => { e.stopPropagation(); points.splice(i, 1); touch(); });
+    stage.appendChild(d);
+  });
+  $('flagged').hidden = !flagged;
+  $('count').textContent = flagged ? '–' : points.length;
+  const done = mine.filter(it => labels[it.item]).length;
+  $('bar').style.width = (100 * done / mine.length) + '%';
+}
+
+function save() {
+  const it = mine[idx], prev = labels[it.item];
+  labels[it.item] = {
+    item: it.item, rel_path: it.rel_path, labeller: who, count: flagged ? '' : points.length,
+    flag: flagged ? 'unusable' : '', points: points.map(([x, y]) => [+x.toFixed(4), +y.toFixed(4)]),
+    seconds: Math.round((prev ? prev.seconds : 0) + (performance.now() - shownAt) / 1000),
+    saved_at: new Date().toISOString(),
+  };
+  store.set(key, labels);
+}
+
+function next() {
+  save();
+  const left = mine.findIndex((it, j) => j > idx && !labels[it.item]);
+  const any = mine.findIndex(it => !labels[it.item]);
+  if (left !== -1) show(left);
+  else if (any !== -1 && any !== idx) show(any);
+  else if (idx < mine.length - 1) show(idx + 1);   // all counted: step through to review / fix
+  else finish();
+}
+
+function finish() {
+  $('app').hidden = true; $('done').hidden = false;
+  $('donecount').textContent = mine.length;
+}
+
+function csv() {
+  const cols = ['item', 'rel_path', 'labeller', 'count', 'flag', 'seconds', 'points', 'saved_at'];
+  const esc = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+  const rows = Object.values(labels).sort((a, b) => a.item - b.item).map(l =>
+    cols.map(c => esc(c === 'points' ? l.points.map(p => p.join(':')).join(';') : l[c])).join(','));
+  const blob = new Blob(['﻿' + [cols.join(','), ...rows].join('\n')], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${key.replace(/[^\w.-]+/g, '_')}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+$('img').addEventListener('load', e => $('stage').style.setProperty('--ratio', e.target.naturalWidth / e.target.naturalHeight));
+$('img').addEventListener('error', () => {
+  $('stage').hidden = true; $('missing').hidden = false;
+  $('missing').innerHTML = `Image file not found:<br><code>${mine[idx].image}</code><br><br>` +
+    'Make sure this page sits in image_processing/night_check/ inside the project folder. ' +
+    'Press <b>Unusable</b> (X) to skip it.';
+});
+$('stage').addEventListener('click', e => {
+  if (flagged) return;
+  const r = $('img').getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  if (x < 0 || x > 1 || y < 0 || y > 1) return;
+  points.push([x, y]); touch();
+});
+$('next').onclick = next;
+$('prev').onclick = () => { saveIfDirty(); show(idx - 1); };
+$('undo').onclick = () => { points.pop(); touch(); };
+$('bright').onclick = () => $('img').classList.toggle('bright');
+$('flag').onclick = () => { flagged = !flagged; touch(); };
+$('download').onclick = () => { saveIfDirty(); csv(); };
+$('download2').onclick = csv;
+$('review').onclick = () => { $('done').hidden = true; $('app').hidden = false; show(0); };
+$('start').onclick = start;
+$('loadcsv').onclick = () => $('csvload').click();
+$('csvload').onchange = async () => {
+  const text = await readFile($('csvload'));
+  if (text) { $('saved').dataset.note = `Loaded ${importCsv(text)} earlier counts.`; show(idx); }
+  $('csvload').value = '';
+};
+$('jump').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const j = mine.findIndex(it => it.item === +$('jump').value);
+  if (j === -1) { $('jump').style.borderColor = 'var(--warn)'; return; }
+  $('jump').style.borderColor = ''; saveIfDirty(); show(j); $('jump').blur();
+});
+$('people').onchange = fillPeople;
+$('name').addEventListener('keydown', e => { if (e.key === 'Enter') start(); });
+document.addEventListener('keydown', e => {
+  if ($('app').hidden || e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase();
+  if (k === 'enter' || k === 'arrowright') { e.preventDefault(); next(); }
+  else if (k === 'arrowleft') { saveIfDirty(); show(idx - 1); }
+  else if (k === 'z') { points.pop(); touch(); }
+  else if (k === 'b') $('img').classList.toggle('bright');
+  else if (k === 'x') { flagged = !flagged; touch(); }
+});
+
+if (typeof ITEMS === 'undefined') {
+  $('setupinfo').innerHTML = '<b style="color:var(--warn)">to_label.js not found.</b> Keep this page in ' +
+    'image_processing/night_check/ and run make_label_list.py first.';
+  $('start').disabled = true;
+} else {
+  const last = store.get('handcount:last');
+  if (last) { $('name').value = last.name; $('people').value = last.people; }
+  fillPeople();
+}
+
+// self-check: every image lands in someone's list, and each overlap image in exactly two lists
+(function () {
+  if (typeof ITEMS === 'undefined') return;
+  for (const p of [1, 2, 3, 4]) {
+    const seen = {};
+    for (let m = 0; m < p; m++) myItems(m, p).forEach(it => seen[it.item] = (seen[it.item] || 0) + 1);
+    console.assert(ITEMS.every(it => seen[it.item] === (p > 1 && it.overlap ? 2 : 1)), 'split broken for', p);
+  }
+})();
+</script>
+</body>
+</html>

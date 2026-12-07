@@ -1,0 +1,10 @@
+method,subset,n,MAE,MAE_cls,corr,ratio_all,ratio_moto
+C1 baseline,all,50,4.94,5.62,0.681,0.504,0.13
+C1 baseline,day,25,5.08,6.28,0.656,0.585,0.177
+C1 baseline,low light,25,4.8,4.96,0.767,0.391,0.028
+improved,all,50,2.66,4.46,0.879,0.85,0.53
+improved,day,25,3.48,5.48,0.868,0.895,0.658
+improved,low light,25,1.84,3.44,0.934,0.787,0.25
+improved + correction,all,50,3.323,5.427,0.873,1.104,0.665
+improved + correction,day,25,4.291,6.286,0.868,1.097,0.807
+improved + correction,low light,25,2.354,4.568,0.934,1.114,0.354

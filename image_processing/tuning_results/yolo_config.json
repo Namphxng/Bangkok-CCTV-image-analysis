@@ -1,0 +1,14 @@
+{
+  "cfg": {
+    "model": "yolo11m.pt",
+    "imgsz": 640,
+    "prep": "none",
+    "augment": false,
+    "conf": 0.1,
+    "conf_moto": 0.05
+  },
+  "correction_factor": {
+    "low_light": 1.4161073825503356,
+    "normal": 1.2254641909814323
+  }
+}

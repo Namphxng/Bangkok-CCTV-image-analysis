@@ -1,0 +1,202 @@
+# Label corrections for finetune/to_label (applied on top of labels_prelabel_backup by apply.py).
+# ops: del i,j | cls i=car|moto|bus|truck | add <cls> x1 y1 x2 y2 (normalized) | ok | drop <reason>
+0000_603_night | add moto 0.905 0.20 0.945 0.30; add moto 0.665 0.52 0.725 0.67
+0001_500_night | del 11; add moto 0.345 0.50 0.42 0.69; add car 0.45 0.27 0.53 0.34
+0002_546_night | cls 1=car; add moto 0.795 0.58 0.825 0.66
+0003_1076_night | add moto 0.49 0.25 0.52 0.33; add moto 0.475 0.41 0.51 0.51; add moto 0.55 0.46 0.59 0.54
+0004_432_night | drop dense night jam, motorcycles only visible as glare
+0005_1070_night | ok
+0006_569_night | ok
+0007_256_night | add car 0.30 0.30 0.345 0.355; add moto 0.19 0.82 0.27 1.0; add car 0.52 0.19 0.58 0.30
+0008_112_night | ok
+0009_1063_night | add car 0.11 0.70 0.34 1.0
+0010_32_night | cls 9=car; del 6,11; add car 0.345 0.40 0.415 0.54; add car 0.45 0.46 0.50 0.53; add moto 0.245 0.91 0.30 1.0; add car 0.645 0.44 0.76 0.55; add car 0.70 0.50 0.80 0.57
+0011_136_night | del 6; cls 5=moto; del 7; add moto 0.38 0.42 0.425 0.54; add moto 0.49 0.38 0.525 0.46; add moto 0.335 0.25 0.37 0.32; add moto 0.385 0.26 0.415 0.33; add moto 0.40 0.21 0.43 0.27; add car 0.79 0.44 0.855 0.51
+0012_118_night | del 5; add moto 0.40 0.50 0.475 0.76; add moto 0.755 0.15 0.80 0.28; add moto 0.945 0.15 0.99 0.26; add moto 0.39 0.29 0.45 0.45; add moto 0.345 0.22 0.385 0.32; add car 0.82 0.93 1.0 1.0
+0013_572_night | del 1
+0014_211_night | del 9,13; add moto 0.525 0.53 0.555 0.60; add moto 0.525 0.60 0.555 0.68; add car 0.555 0.66 0.63 0.80; add car 0.76 0.52 0.81 0.58
+0015_1188_night | add car 0.365 0.46 0.405 0.51; add car 0.01 0.485 0.065 0.535
+0016_196_night | add car 0.485 0.29 0.54 0.38; add car 0.555 0.25 0.60 0.31; add car 0.475 0.38 0.54 0.46
+0017_599_night | del 4,7,8,9; add car 0 0.74 0.075 0.90; add car 0 0.45 0.055 0.54
+0018_1103_night | del 10; cls 6=moto; cls 14=moto; del 13; add car 0.635 0.35 0.695 0.44
+0019_277_night | del 4; cls 5=moto; cls 16=moto; add moto 0.06 0.40 0.09 0.47; add moto 0.35 0.32 0.375 0.39; add moto 0.415 0.32 0.44 0.39; add moto 0.82 0.47 0.85 0.54; add moto 0.185 0.33 0.215 0.40
+0020_1078_night | add car 0.43 0.56 0.49 0.69; add car 0.435 0.68 0.515 0.86; add car 0.43 0.87 0.52 1.0; add moto 0.575 0.79 0.615 0.91
+0021_1132_night | add car 0 0.32 0.11 0.41
+0022_1408_night | del 0; add moto 0.44 0.16 0.465 0.23; add car 0.94 0.30 1.0 0.38
+0023_178_night | add moto 0.55 0.24 0.575 0.31
+0024_11_night | cls 6=moto; cls 8=moto; add moto 0.535 0.27 0.565 0.37; add moto 0.59 0.14 0.615 0.21; add moto 0.505 0.12 0.53 0.18; add car 0.39 0.12 0.475 0.18
+0025_36_night | add car 0.12 0.17 0.17 0.22
+0026_1060_night | add truck 0.70 0.37 0.95 0.87; add truck 0 0.55 0.19 1.0; add car 0.15 0.24 0.21 0.34; add car 0.165 0.15 0.22 0.24
+0027_1195_night | drop heavy rain night jam, ~10 motorcycles too blurred to box
+0028_123_night | cls 5=moto; add car 0.40 0.53 0.60 1.0; add car 0.48 0 0.58 0.07
+0029_119_night | del 5; add moto 0.165 0.58 0.195 0.66; add moto 0.135 0.75 0.165 0.82; add moto 0.135 0.85 0.17 0.92; add moto 0.33 0.56 0.37 0.62; add moto 0.455 0.84 0.51 1.0
+0030_529_night | add moto 0.605 0.42 0.635 0.49; add moto 0.59 0.49 0.625 0.57
+0031_158_night | cls 3=moto; del 5; add car 0.585 0.72 0.73 1.0
+0032_250_night | del 11,13; add car 0 0.84 0.12 1.0
+0033_179_night | del 1,2,3
+0034_120_night | del 5; add moto 0.05 0.21 0.13 0.32; add moto 0.14 0.21 0.20 0.30
+0035_177_night | cls 0=car
+0036_141_night | cls 9=car; cls 13=car; add bus 0.505 0.42 0.555 0.56; add car 0.555 0.47 0.605 0.54; add car 0.565 0.41 0.605 0.46
+0037_88_night | del 2,3,5,7; cls 4=moto; cls 9=moto; add moto 0.55 0.50 0.585 0.59; add moto 0.645 0.72 0.70 0.90; add moto 0.42 0.43 0.445 0.50; add car 0.53 0.33 0.575 0.39; add car 0.465 0.29 0.50 0.335
+0038_75_night | del 8,9; add moto 0.035 0.79 0.09 0.88; add moto 0.03 0.89 0.09 1.0; add moto 0.115 0.86 0.17 0.97; add moto 0.45 0.74 0.50 0.86; add moto 0.55 0.77 0.60 0.87; add moto 0.62 0.77 0.665 0.86; add moto 0.63 0.86 0.675 1.0; add moto 0.645 0.50 0.68 0.58
+0039_1112_night | add moto 0.61 0.29 0.65 0.38; add moto 0.77 0.22 0.80 0.30
+0040_150_night | add moto 0.27 0.44 0.31 0.53
+0041_194_night | cls 5=car; del 12
+0042_411_night | add moto 0.44 0.35 0.535 0.56; add car 0.855 0.29 0.95 0.345
+0043_18_night | drop night motorcycle cluster in headlight glare, not separable
+0044_1361_night | cls 2=car; del 4
+0045_542_night | cls 12=moto; cls 5=moto; del 6,8,9; cls 7=car; add car 0.88 0.21 0.955 0.28; add moto 0.76 0.25 0.795 0.33; add car 0.615 0.30 0.705 0.41
+0046_124_night | cls 8=car; add bus 0.33 0.47 0.99 1.0; add moto 0.72 0.38 0.76 0.48; add moto 0.78 0.38 0.82 0.47; add moto 0.10 0.40 0.15 0.53
+0047_619_night | del 3; cls 5=moto; add moto 0.42 0.38 0.465 0.52; add moto 0.465 0.37 0.51 0.50; add moto 0.19 0.73 0.28 0.86; add moto 0.675 0.61 0.72 0.73; add moto 0.165 0.54 0.215 0.66; add moto 0.23 0.12 0.255 0.19; add car 0.165 0.12 0.215 0.18
+0048_1071_night | del 0,1; add moto 0.89 0.66 0.935 0.82; add car 0.945 0.50 1.0 0.66; add car 0.545 0.23 0.595 0.29
+0049_70_night | del 3,6,8; cls 4=car; del 7; add moto 0.735 0.22 0.775 0.35; add moto 0.71 0.0 0.735 0.05
+0050_1589_night | add moto 0.415 0.38 0.445 0.48; add moto 0.445 0.37 0.48 0.47; add moto 0.495 0.36 0.53 0.46
+0051_395_night | cls 0=car; add car 0.27 0.60 0.34 0.69
+0052_595_night | del 5; add moto 0.33 0.44 0.365 0.57; add moto 0.475 0.34 0.505 0.40; add moto 0.66 0.42 0.70 0.55; add moto 0.70 0.40 0.735 0.52; add moto 0.735 0.39 0.775 0.52; add moto 0.84 0.36 0.88 0.45; add moto 0.88 0.36 0.92 0.45; add moto 0.95 0.34 0.99 0.43
+0053_233_night | cls 0=car; cls 1=car
+0054_251_night | cls 11=moto; del 13; add moto 0.68 0.26 0.715 0.37; add moto 0.335 0.22 0.37 0.30; add moto 0.285 0.27 0.315 0.34; add moto 0.69 0.08 0.715 0.15; add moto 0.58 0.05 0.61 0.12
+0055_68_night | del 16; add moto 0.41 0.40 0.45 0.53; add moto 0.435 0.28 0.465 0.38; add moto 0.61 0.15 0.64 0.23
+0056_239_night | del 4; add moto 0.41 0.43 0.455 0.63; add moto 0.545 0.33 0.58 0.48
+0057_139_night | cls 2=car; del 4; add car 0.49 0.67 0.58 0.90; add car 0.36 0.62 0.46 0.74; add car 0.10 0.54 0.17 0.61; add car 0.75 0.45 0.85 0.52; add car 0.80 0.93 0.96 1.0
+0058_913_night | del 11; cls 7=moto; cls 5=moto; cls 9=moto; add moto 0.165 0.22 0.195 0.32
+0059_135_night | add car 0.0 0.48 0.11 0.57; add car 0.31 0.57 0.40 0.75; add car 0.39 0.31 0.44 0.40; add moto 0.52 0.33 0.56 0.42; add car 0.20 0.32 0.24 0.37; add car 0.25 0.29 0.28 0.33; add car 0.37 0.27 0.39 0.30; add moto 0.50 0.56 0.52 0.63; add moto 0.25 0.45 0.27 0.50; add moto 0.555 0.32 0.58 0.38
+0060_938_night | drop ~20 overlapping night motorcycles under flyover
+0061_26_night | add moto 0.34 0.76 0.40 0.88; add moto 0.35 0.87 0.41 1.0; add moto 0.61 0.22 0.64 0.30; add car 0.50 0.25 0.56 0.32; add car 0.55 0.20 0.60 0.27; add car 0.63 0.14 0.68 0.22
+0062_332_night | add moto 0.53 0.28 0.63 0.55; add moto 0.68 0.13 0.73 0.29; add moto 0.76 0.15 0.80 0.29; add car 0.57 0.08 0.66 0.22; add car 0.37 0.07 0.41 0.12
+0063_212_night | add moto 0.435 0.70 0.475 0.85; add car 0.385 0.32 0.425 0.38; add moto 0.44 0.26 0.465 0.33
+0064_125_night | drop dense night jam, dozens of motorcycles between cars
+0065_176_night | cls 0=car
+0066_225_night | add car 0.435 0.45 0.50 0.65; add car 0.28 0.70 0.37 1.0; add car 0.33 0.22 0.36 0.28; add car 0.37 0.25 0.40 0.31; add car 0.40 0.17 0.42 0.20
+0067_604_night | cls 5=car; cls 12=moto; cls 11=moto; del 7; add moto 0.30 0.43 0.33 0.50; add moto 0.35 0.43 0.38 0.50; add moto 0.31 0.53 0.34 0.60; add moto 0.71 0.41 0.74 0.47; add moto 0.47 0.94 0.50 1.0; add car 0.60 0.30 0.67 0.38; add car 0.58 0.38 0.63 0.44
+0068_188_night | add moto 0.49 0.16 0.53 0.26; add truck 0.89 0.43 1.0 0.68
+0069_371_night | del 1; add car 0.47 0.04 0.52 0.10; add moto 0.54 0.04 0.57 0.10
+0070_228_night | del 2
+0071_576_night | ok
+0072_412_night | add moto 0.21 0.40 0.26 0.53; add car 0.56 0.25 0.66 0.37
+0073_137_night | add moto 0.60 0.53 0.63 0.63; add car 0.48 0.35 0.53 0.40; add car 0.70 0.82 0.90 1.0; add moto 0.64 0.80 0.68 0.95; add car 0.23 0.95 0.34 1.0; add car 0.30 0.31 0.35 0.38
+0074_224_night | del 9,11; add moto 0.43 0.33 0.46 0.40; add moto 0.50 0.30 0.53 0.34; add moto 0.585 0.37 0.615 0.45; add moto 0.155 0.40 0.18 0.46; add car 0.33 0.97 0.44 1.0
+0075_1028_night | cls 0=car; cls 1=moto; add moto 0.09 0.53 0.18 0.69; add moto 0.21 0.44 0.27 0.54; add moto 0.37 0.47 0.43 0.57; add moto 0.45 0.47 0.51 0.59; add car 0.02 0.47 0.09 0.56
+0076_219_night | cls 3=car; cls 4=moto; cls 6=moto; cls 0=moto; add car 0.15 0.35 0.22 0.43; add car 0.52 0.15 0.56 0.20; add moto 0.48 0.25 0.50 0.31
+0077_363_night | del 5; add truck 0.53 0.11 0.66 0.25
+0078_939_night | add car 0.48 0.53 0.51 0.59; add car 0.58 0.27 0.60 0.31; add moto 0.555 0.49 0.57 0.53; add moto 0.585 0.33 0.60 0.37; add car 0.535 0.74 0.56 0.80; add car 0.585 0.75 0.61 0.80; add car 0.51 0.23 0.53 0.26
+0079_630_night | add car 0.45 0.47 0.53 0.55; add car 0.63 0.30 0.73 0.55; add car 0.52 0.40 0.59 0.48
+0080_915_night | del 5; cls 2=car; cls 1=car; add car 0.28 0.62 0.33 0.67; add car 0.72 0.48 0.76 0.50; add moto 0.39 0.64 0.42 0.69
+0081_82_night | del 11,12; add moto 0.52 0.36 0.555 0.45; add moto 0.535 0.29 0.565 0.37
+0082_1804_night | del 0; add car 0.86 0.60 1.0 0.80; add car 0.77 0.83 0.95 1.0; add car 0.52 0.38 0.62 0.50
+0083_1368_night | del 6
+0084_169_night | cls 1=car; cls 2=car; cls 3=car; del 8,7; add car 0.03 0.68 0.10 0.88; add moto 0.48 0.52 0.51 0.62; add moto 0.15 0.44 0.19 0.50; add moto 0.245 0.33 0.27 0.38
+0085_414_night | add moto 0.28 0.49 0.31 0.57; add car 0.11 0.43 0.18 0.50
+0086_1815_night | cls 0=car; cls 2=car; del 3; add car 0.555 0.72 0.585 0.78; add car 0.59 0.69 0.62 0.74; add car 0.57 0.66 0.60 0.70
+0087_301_night | ok
+0088_126_night | add car 0.43 0.31 0.49 0.42; add car 0.38 0.78 0.47 0.95; add moto 0.645 0.45 0.67 0.55; add car 0.14 0.29 0.18 0.34; add car 0.265 0.17 0.30 0.21; add car 0.40 0.19 0.44 0.23
+0089_1362_night | del 0; add moto 0.65 0.37 0.69 0.46
+0090_215_night | del 2,4; add car 0.42 0.78 0.50 1.0; add moto 0.32 0.54 0.35 0.66; add moto 0.58 0.48 0.60 0.57; add moto 0.39 0.34 0.41 0.41; add moto 0.52 0.25 0.54 0.32
+0091_556_night | add moto 0.515 0.13 0.545 0.22
+0092_370_night | ok
+0093_170_night | cls 0=car; add bus 0.55 0.21 0.635 0.40; add moto 0.39 0.20 0.42 0.27
+0094_413_night | ok
+0095_1039_night | del 0; add car 0.375 0.39 0.455 0.48; add moto 0.15 0.54 0.18 0.62; add moto 0.29 0.48 0.32 0.54; add moto 0.17 0.53 0.20 0.60; add moto 0.395 0.36 0.415 0.43; add car 0.57 0.28 0.62 0.33
+0096_206_night | add car 0.50 0.53 0.55 0.63; add car 0.48 0.37 0.51 0.42; add car 0.555 0.36 0.59 0.40; add car 0.52 0.34 0.545 0.37
+0097_230_night | add moto 0.675 0.37 0.70 0.43
+0098_186_night | cls 2=car; add bus 0.65 0.26 0.81 0.52; add car 0.36 0.46 0.42 0.60; add moto 0.425 0.35 0.445 0.42; add car 0.48 0.17 0.52 0.24
+0099_127_night | add car 0.61 0.30 0.65 0.38; add moto 0.53 0.29 0.55 0.36; add car 0.30 0.73 0.36 0.81
+0100_569_night | add car 0.0 0.42 0.14 0.60
+0101_118_night | drop dense night motorcycle cluster, boxes merge several bikes
+0102_211_night | drop rainy night, ~15 small motorcycles between cars
+0103_196_night | cls 8=car; add moto 0.18 0.41 0.22 0.50
+0104_603_night | del 17; add moto 0.92 0.17 0.97 0.26; add moto 0.0 0.36 0.08 0.52
+0105_277_night | del 6,5; add bus 0.685 0.27 0.90 0.37; add moto 0.61 0.41 0.64 0.48; add moto 0.65 0.41 0.68 0.48; add moto 0.69 0.41 0.72 0.48; add moto 0.73 0.40 0.76 0.48; add moto 0.81 0.41 0.85 0.48; add moto 0.73 0.48 0.76 0.56; add moto 0.19 0.37 0.22 0.45
+0106_256_night | add moto 0.73 0.40 0.77 0.51
+0107_32_night | del 8,9; cls 7=moto; add car 0.645 0.44 0.75 0.53; add car 0.70 0.49 0.81 0.58; add moto 0.37 0.88 0.41 1.0; add moto 0.43 0.64 0.47 0.74; add moto 0.16 0.43 0.19 0.49; add moto 0.27 0.33 0.29 0.37; add moto 0.42 0.36 0.44 0.40
+0108_1060_night | add truck 0.07 0.27 0.22 0.62; add car 0.24 0.14 0.30 0.24; add car 0.22 0.09 0.26 0.14
+0109_529_night | cls 2=car; add car 0.68 0.26 0.72 0.31; add car 0.45 0.29 0.48 0.32; add car 0.48 0.89 0.52 0.94
+0110_136_night | cls 1=truck; cls 5=car; del 4; add bus 0.43 0.40 0.68 1.0; add moto 0.42 0.25 0.45 0.31; add car 0.39 0.15 0.43 0.21
+0111_250_night | del 13; add moto 0.82 0.70 0.87 0.82; add moto 0.89 0.62 0.93 0.70; add moto 0.315 0.82 0.35 0.95; add moto 0.635 0.49 0.66 0.55
+0112_70_night | cls 1=car; add car 0.52 0.20 0.59 0.33; add car 0.49 0.10 0.56 0.21
+0113_432_night | drop dense night jam, many motorcycles in glare
+0114_18_night | add car 0.53 0.30 0.66 0.45; add moto 0.64 0.45 0.68 0.56; add moto 0.21 0.57 0.27 0.68
+0115_1071_night | del 6,5; cls 4=car; add moto 0.37 0.26 0.40 0.33; add moto 0.905 0.49 0.94 0.58; add car 0.86 0.42 0.94 0.51; add car 0.57 0.23 0.62 0.29
+0116_1103_night | cls 14=moto; cls 13=moto; add moto 0.81 0.43 0.84 0.53; add car 0.76 0.26 0.80 0.32; add car 0.67 0.13 0.71 0.18
+0117_411_night | del 1,2,3; add car 0.73 0.62 1.0 1.0; add car 0.36 0.72 0.98 1.0
+0118_572_night | add truck 0.23 0.27 0.29 0.36; add truck 0.29 0.25 0.33 0.31; add car 0.36 0.30 0.39 0.36; add car 0.54 0.31 0.58 0.36; add moto 0.45 0.55 0.475 0.62
+0119_599_night | cls 20=moto; add moto 0.67 0.73 0.71 0.86; add moto 0.62 0.43 0.65 0.53; add moto 0.78 0.35 0.80 0.41
+0120_1112_day | cls 11=car; del 13; add moto 0.75 0.15 0.79 0.21; add moto 0.0 0.32 0.05 0.40; add moto 0.17 0.24 0.21 0.30
+0121_432_day | del 9,6; add car 0.71 0.21 0.74 0.25; add moto 0.645 0.27 0.665 0.31; add moto 0.585 0.25 0.605 0.29
+0122_915_day | cls 0=car; cls 2=car; cls 3=car; cls 4=car; cls 5=car; add moto 0.02 0.83 0.05 0.90; add moto 0.12 0.68 0.14 0.74; add moto 0.13 0.60 0.15 0.65; add moto 0.21 0.66 0.23 0.71; add car 0.36 0.38 0.40 0.42; add car 0.65 0.37 0.68 0.41; add car 0.57 0.38 0.60 0.41
+0123_194_day | cls 2=car; del 17; add moto 0.725 0.53 0.76 0.66; add moto 0.455 0.37 0.475 0.44; add moto 0.215 0.38 0.235 0.44; add moto 0.07 0.55 0.10 0.63; add moto 0.14 0.50 0.17 0.57; add moto 0.675 0.24 0.695 0.30; add moto 0.525 0.21 0.54 0.25
+0124_169_day | cls 4=car; cls 9=car; add moto 0.43 0.55 0.46 0.65; add moto 0.555 0.50 0.58 0.62; add moto 0.43 0.78 0.47 0.95; add moto 0.475 0.27 0.49 0.33; add car 0.70 0.17 0.73 0.22
+0125_938_day | add moto 0.43 0.33 0.46 0.42; add moto 0.84 0.43 0.89 0.53; add moto 0.685 0.33 0.71 0.39
+0126_599_day | cls 1=car; cls 2=car; del 5,8
+0127_68_day | cls 11=car; cls 16=moto; add moto 0.825 0.23 0.85 0.29
+0128_1103_day | cls 1=car; add moto 0.62 0.82 0.69 1.0
+0129_112_day | del 16,25,18,20; cls 19=car; add moto 0.94 0.70 1.0 0.80; add moto 0.95 0.80 1.0 0.92; add car 0.25 0.05 0.31 0.11; add car 0.48 0.03 0.54 0.10
+0130_32_day | cls 0=car; cls 1=car; del 4; add moto 0.42 0.59 0.45 0.68; add moto 0.20 0.47 0.23 0.53; add car 0.64 0.44 0.72 0.53
+0131_82_day | add moto 0.50 0.34 0.525 0.40; add moto 0.785 0.30 0.82 0.36
+0132_332_day | add moto 0.60 0.14 0.65 0.26; add moto 0.555 0.12 0.60 0.22; add moto 0.88 0.80 1.0 1.0
+0133_1195_day | del 13,14,15,12; add moto 0.72 0.82 0.85 1.0; add moto 0.36 0.86 0.42 1.0; add moto 0.13 0.82 0.22 1.0; add moto 0.05 0.76 0.12 0.92; add moto 0.24 0.53 0.30 0.66; add moto 0.28 0.60 0.34 0.74; add moto 0.37 0.42 0.42 0.53; add moto 0.56 0.38 0.59 0.45; add moto 0.21 0.86 0.29 1.0
+0134_70_day | del 5,11,8,10; add car 0.50 0.0 0.56 0.12
+0135_256_day | cls 14=car; cls 9=car; cls 11=car; cls 16=car; del 10,15,8; add moto 0.07 0.85 0.13 1.0; add moto 0.44 0.24 0.46 0.29; add moto 0.02 0.50 0.06 0.56
+0136_215_day | cls 2=car; cls 3=car; del 7,11,13,9; cls 15=moto; cls 10=moto; add moto 0.455 0.55 0.48 0.66; add moto 0.595 0.73 0.635 0.89; add moto 0.74 0.62 0.78 0.70; add moto 0.52 0.40 0.54 0.49; add moto 0.49 0.26 0.51 0.31
+0137_1361_day | del 1,4,7,9; cls 2=car; cls 5=car; cls 3=car; cls 6=moto; add moto 0.86 0.58 0.92 0.80; add moto 0.86 0.39 0.90 0.48
+0138_1071_day | add moto 0.30 0.30 0.34 0.38; add moto 0.38 0.29 0.40 0.36; add moto 0.84 0.56 0.88 0.68; add moto 0.94 0.70 0.97 0.78
+0139_277_day | del 25,29,23,24; cls 0=car; add car 0.69 0.47 0.81 0.64; add moto 0.235 0.55 0.265 0.65; add moto 0.47 0.53 0.51 0.61; add moto 0.08 0.46 0.12 0.50; add moto 0.30 0.32 0.32 0.37; add moto 0.27 0.33 0.29 0.38
+0140_224_day | del 9,10; cls 4=car; add moto 0.635 0.56 0.665 0.67; add moto 0.645 0.39 0.665 0.45
+0141_75_day | del 2,3,13; add moto 0.49 0.69 0.54 0.93; add moto 0.60 0.67 0.65 0.88; add moto 0.67 0.64 0.72 0.86; add moto 0.665 0.16 0.68 0.21
+0142_411_day | del 3; add moto 0.87 0.48 0.99 0.70; add moto 0.92 0.66 1.0 0.96; add car 0.835 0.28 0.885 0.34
+0143_913_day | cls 0=moto; del 1; add moto 0.92 0.61 0.96 0.76; add car 0.91 0.21 0.99 0.31; add moto 0.15 0.20 0.18 0.29
+0144_125_day | del 2; cls 1=car; add car 0.18 0.10 0.25 0.20; add car 0.17 0.22 0.26 0.45; add car 0.17 0.46 0.26 0.64; add car 0.17 0.66 0.27 1.0; add car 0.40 0.75 0.49 1.0; add car 0.48 0.36 0.57 0.56; add moto 0.28 0.50 0.32 0.63
+0145_595_day | cls 7=car; del 11; add moto 0.78 0.37 0.81 0.45; add moto 0.82 0.38 0.86 0.47; add moto 0.69 0.37 0.72 0.43; add car 0.09 0.41 0.15 0.47
+0146_212_day | del 4; cls 2=car; cls 7=car; add truck 0.52 0.80 0.62 1.0; add bus 0.62 0.55 0.90 1.0
+0147_1028_day | cls 0=car; del 1; add moto 0.44 0.47 0.48 0.60; add moto 0.48 0.48 0.52 0.62; add moto 0.52 0.47 0.555 0.60; add moto 0.555 0.48 0.58 0.58; add moto 0.58 0.48 0.61 0.57; add car 0.62 0.49 0.68 0.56; add car 0.53 0.44 0.58 0.50
+0148_395_day | del 3; cls 0=car; add moto 0.04 0.62 0.07 0.67; add moto 0.15 0.62 0.18 0.67; add moto 0.53 0.55 0.56 0.59
+0149_158_day | del 10; cls 13=car; add moto 0.68 0.58 0.72 0.72; add moto 0.67 0.44 0.69 0.53; add moto 0.62 0.37 0.64 0.42
+0150_123_day | add moto 0.44 0.0 0.48 0.15; add moto 0.18 0.31 0.22 0.52
+0151_250_day | cls 8=car; cls 6=car; del 3,9,11; add moto 0.49 0.61 0.52 0.70; add moto 0.48 0.68 0.51 0.77; add moto 0.50 0.82 0.54 1.0; add moto 0.645 0.51 0.67 0.57
+0152_211_day | cls 0=car; del 3,6,9; cls 1=car; cls 5=car; add car 0.57 0.69 0.64 0.92; add moto 0.42 0.40 0.44 0.44; add moto 0.47 0.35 0.49 0.38; add car 0.71 0.42 0.79 0.47; add car 0.74 0.46 0.82 0.51; add car 0.78 0.50 0.86 0.55; add car 0.79 0.55 0.88 0.62; add car 0.84 0.58 0.92 0.66; add car 0.90 0.44 0.94 0.50; add car 0.10 0.45 0.17 0.52
+0153_301_day | add moto 0.92 0.53 0.97 0.68
+0154_120_day | cls 2=car; cls 7=moto; add moto 0.03 0.22 0.07 0.30; add moto 0.18 0.21 0.24 0.26; add moto 0.14 0.20 0.17 0.26; add moto 0.59 0.10 0.61 0.14; add moto 0.61 0.09 0.63 0.13; add moto 0.40 0.10 0.42 0.15
+0155_137_day | add moto 0.41 0.53 0.44 0.70; add moto 0.68 0.46 0.72 0.56; add car 0.20 0.48 0.27 0.55
+0156_546_day | del 6; add moto 0.36 0.44 0.38 0.47
+0157_542_day | del 24,26,21,27,15,18,23; cls 16=car; cls 1=car; cls 29=moto; add moto 0.34 0.36 0.37 0.43
+0158_88_day | cls 7=car; add moto 0.03 0.55 0.08 0.64; add moto 0.68 0.38 0.70 0.43; add moto 0.53 0.32 0.55 0.36; add moto 0.60 0.32 0.62 0.36
+0159_1076_day | cls 0=car; cls 1=car; cls 5=car; del 9; add moto 0.55 0.37 0.57 0.45; add truck 0.53 0.80 0.68 1.0; add car 0.18 0.92 0.30 1.0
+0160_604_day | cls 5=car; cls 9=car; cls 12=car; del 7; add moto 0.33 0.52 0.36 0.60; add car 0.82 0.37 0.90 0.44
+0161_572_day | del 8,11; add truck 0.22 0.30 0.27 0.40; add car 0.0 0.45 0.03 0.53; add car 0.52 0.28 0.55 0.32
+0162_251_day | cls 3=car; add moto 0.69 0.03 0.71 0.10; add moto 0.37 0.15 0.40 0.21; add moto 0.24 0.16 0.27 0.20
+0163_11_day | del 14,19,21; cls 3=car; cls 10=car; cls 18=car; add moto 0.50 0.42 0.54 0.53; add moto 0.46 0.53 0.50 0.70; add moto 0.51 0.38 0.55 0.46; add moto 0.53 0.30 0.57 0.38; add moto 0.38 0.79 0.44 0.95
+0164_1078_day | del 14; cls 15=truck; cls 11=car; add moto 0.36 0.64 0.40 0.75; add moto 0.53 0.75 0.57 0.85; add moto 0.60 0.81 0.64 0.92; add moto 0.0 0.69 0.02 0.77
+0165_36_day | del 7,2; cls 5=car; cls 6=car; add moto 0.41 0.32 0.43 0.40; add car 0.0 0.17 0.04 0.24; add car 0.62 0.17 0.68 0.22
+0166_228_day | cls 1=car; cls 2=car; add car 0.0 0.21 0.04 0.27
+0167_188_day | cls 2=car; cls 11=car; add moto 0.84 0.67 0.88 0.80; add moto 0.69 0.55 0.76 0.75; add moto 0.97 0.62 1.0 0.79; add moto 0.59 0.10 0.61 0.15
+0168_124_day | del 13,14; add car 0.39 0.29 0.48 0.43; add moto 0.50 0.27 0.53 0.33; add moto 0.24 0.38 0.27 0.48; add moto 0.08 0.40 0.13 0.48; add moto 0.03 0.40 0.07 0.48; add moto 0.53 0.27 0.56 0.32; add moto 0.70 0.25 0.72 0.31
+0169_26_day | drop dense jam, overlapping car boxes and hidden motorcycles
+0170_1060_day | cls 0=car; del 7,6,10; add moto 0.0 0.22 0.06 0.33; add moto 0.47 0.25 0.55 0.33; add moto 0.53 0.18 0.56 0.25
+0171_178_day | cls 2=truck; del 9,1; cls 8=car; add car 0.51 0.62 0.61 0.87; add moto 0.54 0.27 0.56 0.33; add moto 0.24 0.33 0.28 0.40; add moto 0.26 0.27 0.29 0.33; add moto 0.29 0.25 0.31 0.30; add car 0.33 0.14 0.37 0.20
+0172_186_day | cls 1=car; cls 5=car; add bus 0.60 0.20 0.81 0.50; add moto 0.65 0.40 0.69 0.53; add moto 0.52 0.20 0.54 0.25
+0173_126_day | cls 0=car; cls 1=car; cls 4=car; add car 0.47 0.15 0.54 0.24; add car 0.33 0.12 0.37 0.16; add car 0.20 0.09 0.24 0.13
+0174_556_day | del 4
+0175_136_day | cls 10=car; add moto 0.17 0.21 0.19 0.26; add moto 0.10 0.25 0.13 0.30; add car 0.74 0.36 0.83 0.47; add car 0.33 0.12 0.37 0.18
+0176_630_day | add moto 0.11 0.67 0.19 0.75; add moto 0.48 0.37 0.51 0.42; add moto 0.54 0.39 0.56 0.44; add moto 0.61 0.37 0.63 0.42
+0177_135_day | cls 0=car; cls 1=car; cls 3=car; cls 4=car; cls 6=car; cls 7=car; cls 8=car; del 14,15; add car 0.0 0.80 0.10 1.0; add car 0.26 0.31 0.31 0.37; add car 0.22 0.38 0.26 0.44; add moto 0.46 0.27 0.48 0.31; add moto 0.53 0.28 0.55 0.33
+0178_118_day | add moto 0.38 0.0 0.41 0.06; add moto 0.92 0.18 0.96 0.28; add moto 0.65 0.32 0.69 0.40; add car 0.86 0.0 0.90 0.06
+0179_569_day | add moto 0.55 0.29 0.58 0.33; add moto 0.73 0.32 0.77 0.38; add moto 0.82 0.34 0.84 0.39; add car 0.0 0.43 0.04 0.52
+0180_412_day | del 3; add moto 0.20 0.35 0.26 0.47; add moto 0.38 0.22 0.42 0.31; add car 0.46 0.27 0.53 0.33; add car 0.53 0.24 0.59 0.30; add truck 0.27 0.28 0.42 0.55
+0181_141_day | del 0,3,9; add truck 0.56 0.50 0.61 0.67; cls 11=car; cls 1=car
+0182_177_day | cls 1=car; del 5,6,7
+0183_230_day | del 3,4; add moto 0.12 0.73 0.19 0.87; add moto 0.36 0.50 0.39 0.58
+0184_150_day | cls 7=car; cls 16=moto; cls 17=moto; add moto 0.42 0.46 0.44 0.52
+0185_1132_day | del 8,9,12
+0186_619_day | add car 0.17 0.12 0.22 0.20; add car 0.62 0.12 0.70 0.20
+0187_414_day | add truck 0.53 0.44 0.62 0.58
+0188_576_day | ok
+0189_1804_day | del 10; add moto 0.30 0.29 0.33 0.33; add moto 0.83 0.46 0.87 0.55
+0190_206_day | cls 0=car; del 2; add moto 0.66 0.67 0.69 0.75
+0191_176_day | cls 1=car; cls 2=car; cls 6=car; cls 7=moto; cls 5=moto; add moto 0.44 0.86 0.49 1.0; add moto 0.86 0.67 0.90 0.77; add moto 0.90 0.73 0.94 0.85; add bus 0.0 0.14 0.05 0.28
+0192_603_day | ok
+0193_413_day | del 3,6; add car 0.95 0.30 1.0 0.43; add moto 0.86 0.80 1.0 1.0; add moto 0.39 0.33 0.45 0.43
+0194_119_day | del 1,5,3; add car 0.53 0.83 0.72 1.0; add moto 0.56 0.84 0.60 1.0; add car 0.36 0.42 0.47 0.53; add car 0.60 0.37 0.68 0.44
+0195_219_day | cls 0=truck; del 13,19,21,9; cls 1=car; cls 2=car; cls 3=car; cls 4=car; cls 8=car; add car 0.71 0.75 0.85 0.99; add car 0.04 0.51 0.13 0.63; add moto 0.26 0.68 0.31 0.86; add moto 0.47 0.53 0.51 0.66; add moto 0.34 0.47 0.37 0.59; add moto 0.48 0.31 0.51 0.36; add moto 0.39 0.33 0.42 0.39
+0196_139_day | cls 5=car; cls 7=car; cls 9=car; del 6; cls 11=moto; add moto 0.52 0.36 0.54 0.42; add car 0.05 0.53 0.13 0.60; add moto 0.31 0.42 0.33 0.46
+0197_370_day | add car 0.17 0.14 0.38 0.32; add car 0.44 0.0 0.57 0.12; add car 0.68 0.07 0.85 0.27; add moto 0.61 0.04 0.69 0.21
+0198_1408_day | cls 0=car; cls 1=car; cls 3=car; cls 5=car; cls 8=car; cls 9=car; del 7,10; add truck 0.76 0.12 1.0 0.33
+0199_529_day | del 2

@@ -1,0 +1,11 @@
+rule,images,pct
+flag_unreadable,0,0.0
+flag_tiny,504,0.82
+flag_black,0,0.0
+flag_blank,504,0.82
+flag_frozen,1016,1.66
+flag_dup_time,0,0.0
+TOTAL dropped,1501,2.45
+kept,59818,97.55
+flag: low light,101,0.16
+flag: blurry,546,0.89
