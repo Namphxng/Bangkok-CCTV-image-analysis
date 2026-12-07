@@ -41,6 +41,7 @@ NFC = lambda s: unicodedata.normalize('NFC', s)
 
 # shortcut: CSS targets Streamlit's st-key-* and data-testid names, re-check after upgrading Streamlit
 CSS = f"""<style>
+.st-key-explore_photo {{max-width:520px;}}
 [class*="st-key-card"] {{background:#fff; border-radius:18px; padding:18px 22px 14px;
                          box-shadow:0 1px 2px rgba(16,24,40,.05), 0 2px 8px rgba(16,24,40,.05);}}
 div[data-testid="stMetric"] {{background:#fff;}}
@@ -456,7 +457,8 @@ def explore():
         show(camera_locator(cid, height=520))   # about the photo card's height (photo fixed at 520 px wide)
     with b, card('Street view', 'A typical weekday frame at the chosen hour; orange boxes = vehicles YOLO counted.'):
         h = st.select_slider('Hour (a typical weekday frame)', F.HOURS, value=NIGHT_H, key=f'hour_{cid}')
-        show_image(cid, h, f'{h:02d}:00', width=520)   # fixed: a stretched near-square photo outgrows the map
+        with st.container(key='explore_photo'):   # fills the column, capped by CSS so it never outgrows the map
+            show_image(cid, h, f'{h:02d}:00')
     avg = GROUP_KEPT[row.group]
     with card('This camera vs its group',
               f"Weekday vehicles per frame by hour ÷ its own midday (10–16 h), against the {row.group} average.<br>"
