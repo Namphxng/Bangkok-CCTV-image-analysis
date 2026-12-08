@@ -1,4 +1,4 @@
-# Dashboard theme (streamlit run dashboard/app.py, from the project folder)
+# Dashboard theme (streamlit run dashboard/app_v2.py, from the project folder)
 [theme]
 base = "light"
 primaryColor = "#eb6834"

@@ -1,4 +1,4 @@
-"""Bangkok CCTV dashboard: after dark, traffic stays where trains and big malls meet.
+"""Bangkok CCTV dashboard, first version: after dark, traffic stays where trains and big malls meet.
 
 Run from the project folder:  streamlit run dashboard/app.py   (theme: .streamlit/config.toml)
 Three pages: the story (the summary), explore (map + one camera), details (checks, counting, data & limits).

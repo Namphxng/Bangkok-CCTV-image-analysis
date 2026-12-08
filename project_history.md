@@ -14,7 +14,7 @@ The images (61,319 files, ~1.5 GB) live on Google Drive and YOLO needs a GPU, so
 | Dashboard images `colab_copy_samples.py` | Colab | reads the 1.5 GB zip on Drive | `cctv_images.zip` + `sample_list.csv` → `dashboard_samples.zip` (44 MB) |
 | `scraping/` (all scripts + join) | local | small API downloads | → `data/external/`, `data/derived/cctv_enriched.parquet` |
 | `analysis/traffic_analysis.ipynb` | local | tables only | → `data/derived/*.parquet` |
-| `dashboard/app.py` | local | tables + 1,697 images | → the dashboard |
+| `dashboard/app_v2.py` (+ `app.py`) | local | tables + 1,697 images | → the dashboard |
 
 **Moving files between Drive and the project folder:** after each Colab run, download the outputs from `MyDrive/ds_project/c1/` into `data/` (parquets, cleaning report) or `image_processing/tuning_results/` (sweep results). In the other direction, upload edited notebooks, `image_processing/finetune_labels/labelled.zip` and `dashboard/sample_list.csv` to the same Drive folder before running them in Colab.
 
@@ -133,6 +133,8 @@ Camera locations come from `scraping/cameras.py`. The original script went missi
 ## 9. Dashboard (local + Colab for images)
 
 `dashboard/app.py`, reading only the small tables in `data/derived/`. Redesigned 7 Dec into 3 pages: **the story** (one summary page: the finding, the hourly curve, day/night photos, three checks and "so what"), **explore** (map + one camera's profile) and **details** (checks, how we counted, data & limits). A graph-first one-page alternative (`app_overview.py`) was tried the same day and dropped: too many charts on one scroll, and its headline row led with context counts instead of the finding. The myth chart then moved from the story to Details, so the story page carries only the finding.
+
+**Final version: `dashboard/app_v2.py`** (7–8 Dec, deployed on Streamlit Community Cloud). Graph-first, 3 pages: **the finding** (hourly curve by group, 2×2 night-to-day ratio, midday vs night maps, every camera's day, distance to rail, clusters), **Bangkok's week** (day × hour heatmap, busiest hours, road types, rain, PM2.5) and **explore** (reused from `app.py`). "Share kept after dark" was renamed **night-to-day ratio** (19–20 h ÷ 10–16 h); card titles say what the graph shows and the description says how it is calculated, then the finding. `app.py` stays as the first version, and v2 imports its helpers.
 
 To show real pictures without shipping 1.5 GB, `make_sample_list.py` picks **1,697 images**: one typical weekday image per camera and hour (the one closest to that hour's average) plus every anomaly. `colab_copy_samples.py` copies just those out of the zip on Drive (44 MB), which is unzipped into `dashboard/sample_images/`.
 

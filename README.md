@@ -23,11 +23,13 @@ How the project was built step by step, including the YOLO tests and the fine-tu
 
 ## Quick start: run the dashboard
 
+Live: https://bangkok-cctv-image-analysis-acgtdkconcmaue7kpwituw.streamlit.app
+
 Needs Python 3.11+.
 
 ```bash
 pip install -r requirements.txt
-streamlit run dashboard/app.py
+streamlit run dashboard/app_v2.py
 ```
 
 It opens at http://localhost:8501. Everything it needs is already in the folder; nothing has to be re-run first.
@@ -57,8 +59,8 @@ analysis/                 step 3, local
   traffic_analysis.ipynb    time patterns, hotspots, clusters, anomalies, rain, PM2.5, roads
   view_clean_data.ipynb     quick look at the clean table
 dashboard/                step 4, local
-  app.py                    Streamlit app (3 pages: story, explore, details; theme in .streamlit/config.toml)
-  app_v2.py                 proposal: graph-first version (finding, week, explore), reuses app.py; run with --server.port 8502
+  app_v2.py                 the dashboard (3 pages: the finding, Bangkok's week, explore); this is the deployed version
+  app.py                    first version (story, explore, details); app_v2.py imports its tables, helpers and Explore page, so keep it
   sample_images/            1,697 images shown on the Explore page
   choose_sample_images/     picks those images and copies them out of the Drive zip (Colab)
   dashboard_findings.md     what each graph of app_v2.py shows, with numbers (notes for the script and slides)
@@ -84,7 +86,7 @@ On Google Drive the Colab files still live in `MyDrive/ds_project/c1/` (the note
 | Web scraping | local | `python scraping/cameras.py` first, then `weather.py`, `air_quality.py`, `osm.py`, then `join_external.py` (downloads are cached; delete a file in `data/external/` to fetch it again) |
 | Traffic analysis | local | Run all cells in `analysis/traffic_analysis.ipynb` (writes `data/derived/`) |
 | Dashboard images | local + Colab | `python dashboard/choose_sample_images/make_sample_list.py`, then run `colab_copy_samples.py` in Colab and unzip the result into `dashboard/sample_images/` |
-| Dashboard | local | `streamlit run dashboard/app.py` |
+| Dashboard | local | `streamlit run dashboard/app_v2.py` (first version: `dashboard/app.py`) |
 
 ## Things to know about the data
 

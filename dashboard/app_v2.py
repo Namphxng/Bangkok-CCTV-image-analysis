@@ -1,6 +1,6 @@
-"""Bangkok CCTV dashboard, proposal v2: graph-first. Every insight is a chart; card titles say what it shows, little other text.
+"""Bangkok CCTV dashboard (the deployed version): graph-first. Every insight is a chart; card titles say what it shows, little other text.
 
-Run from the project folder:  streamlit run dashboard/app_v2.py --server.port 8502
+Run from the project folder:  streamlit run dashboard/app_v2.py
 Reuses app.py's tables, helpers and its Explore page (importing app.py does not start that app).
 Every number in a title is computed from the tables, never typed in.
 """
